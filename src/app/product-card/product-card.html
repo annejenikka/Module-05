@@ -1,0 +1,18 @@
+<div class="product-card">
+
+    <img class="product-image" src="{{ imageUrl }}" alt="{{ productName }}">
+
+    <p class="product-name">
+        {{ productName }}
+    </p>
+
+    <p class="product-price">
+        $ {{ price }}
+    </p>
+
+    <button class="cart-button"(click)="notifyAddToCart()">
+        <i class ="fa-solid fa-cart-shopping"></i>
+       <span> Add to cart</span>
+    </button>
+
+</div>

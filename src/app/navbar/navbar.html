@@ -1,0 +1,29 @@
+<nav class="navbar">
+
+    <div class="logo">
+        <span>▶</span>
+        <b>EasyGo</b>
+    </div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search products">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <div class="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        @if (cartCount > 0) {
+        <span class="badge">{{ cartCount }}</span>
+        }
+    </div>
+
+    <button class="login-btn">Login</button>
+
+</nav>

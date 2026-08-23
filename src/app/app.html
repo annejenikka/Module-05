@@ -1,0 +1,8 @@
+<!--<app-product-card></app-product-card>-->
+<app-navbar [cartCount]="cartCount()"></app-navbar>
+<app-product-list
+ (addToCart)="onAddToCart()">
+ </app-product-list>
+
+<router-outlet/>
+ 
