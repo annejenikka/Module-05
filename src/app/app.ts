@@ -15,9 +15,14 @@ import { Navbar } from './navbar/navbar';
 export class App {
   protected readonly title = signal('Angular1');
   cartCount = signal (0);
+  searchTerm = signal ('');
 
-  onAddToCart(): void {
-     this.cartCount.update(count => count + 1);
+  onAddToCart(item:{name:string; qty:number}): void {
+     this.cartCount.update((count) => count + item.qty);
      console.log('App Cart Count:',this.cartCount());
-  }
+    }
+    onSearchChange(term: string){
+      this.searchTerm.set(term);
+    }
+  
 }

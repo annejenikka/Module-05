@@ -1,7 +1,10 @@
 <!--<app-product-card></app-product-card>-->
-<app-navbar [cartCount]="cartCount()"></app-navbar>
+<app-navbar [cartCount]="cartCount()"
+    (searchChange)="onSearchChange($event)"></app-navbar>
+
 <app-product-list
- (addToCart)="onAddToCart()">
+ [searchTerm]="searchTerm()"
+ (addToCart)="onAddToCart($event)">
  </app-product-list>
 
 <router-outlet/>

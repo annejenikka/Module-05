@@ -11,12 +11,18 @@ export class ProductCard {
  @Input() productName : string = '';
  @Input() price : number =0 ;
  @Input() imageUrl : string = '';
+ @Input() inStock : boolean = true;
 
- @Output()addToCart = new EventEmitter<string>();
+ quantity : number = 1;
+ @Output()addToCart = new EventEmitter<{ name:string; qty: number}>();
+  
 
-
-  notifyAddToCart(): void {
-  this.addToCart.emit(this.productName);
+  notifyAddToCart(qty:string): void {
+  this.addToCart.emit
+  ({ name: this.productName,
+     qty: this.quantity
+  });
+   this.quantity ++;
  }
 }
  

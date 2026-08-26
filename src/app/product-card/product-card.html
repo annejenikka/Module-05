@@ -1,18 +1,30 @@
 <div class="product-card">
 
-    <img class="product-image" src="{{ imageUrl }}" alt="{{ productName }}">
+    <img class="product-image" [src]="imageUrl" [alt]="productName">
 
     <p class="product-name">
         {{ productName }}
     </p>
-
-    <p class="product-price">
-        $ {{ price }}
+    <p class="product-price">${{price}}</p>
+    
+    <p class="product-price">delivery:
+        $ {{ price + 50 }}
     </p>
 
-    <button class="cart-button"(click)="notifyAddToCart()">
-        <i class ="fa-solid fa-cart-shopping"></i>
-       <span> Add to cart</span>
-    </button>
-
+    <div class="flex items-center gap-2 mt-4">
+        
+    
+    @if(inStock){
+        <input #qtyInput type="number" [value]="quantity" min="1" max="10"
+            class="w-14 text-center text-sm border border-gray-200 rounded-full py-1 outline-none" />
+        
+        <button
+            (click)="notifyAddToCart(qtyInput.value)">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Add to cart</span>
+        </button>
+     }@else{
+        <p>Out of Stock</p>
+    }
+    </div>
 </div>
