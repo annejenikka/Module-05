@@ -9,11 +9,14 @@ import { FormsModule } from '@angular/forms';
 })
 export class Navbar {
   @Input() cartCount : number = 0;
+
   searchTerm : string = '';
   @Output() searchChange = new EventEmitter<string>();
+
   onSearchChange(event:Event){
     this.searchChange.emit(this.searchTerm);
   }
+  
   clearSearch(): void{
     this.searchTerm ='';
     this.searchChange.emit('');

@@ -1,7 +1,8 @@
 
-@if(filteredProducts.length >0){
+
 
 <p class="text-sm text-gray-500">Showing {{filteredProducts.length}} of {{products.length}} products</p>
+<span>Prices updated {{ today | date : 'mediumDate'}}</span>
 <div class="product-grid">
 
     @for (product of filteredProducts; track product.id) {
@@ -11,18 +12,19 @@
      [price]="product.price"
     [imageUrl]="product.imageUrl"
     [inStock]="product.inStock"
+    [description]="product.description"
     (addToCart)="onAddToCart($event)"
     {console.log(event.name,event.qty);}>
     </app-product-card>
 
+
+    }@empty{
+    <div>
+        <p>No products match "{{ searchTerm }}"</p>
+        <p>Try a different name, like 'Galaxy' or 'iPhone'.</p>
+    </div>
+    
+    
     }
 
 </div>
-}@else {
-    <div>
-        <p>No products match "{{ searchTerm }}"</p>
-    <p>Try a different name, like 'Galaxy' or 'iPhone'.</p>
-</div>
-
-
-}

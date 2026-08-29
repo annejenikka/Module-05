@@ -1,20 +1,34 @@
-<div class="product-card">
+<div class="product-card" [ngStyle]="{ opacity: inStock ? 1 : 0.65 }">
 
     <img class="product-image" [src]="imageUrl" [alt]="productName">
 
     <p class="product-name">
-        {{ productName }}
-    </p>
-    <p class="product-price">${{price}}</p>
-    
-    <p class="product-price">delivery:
-        $ {{ price + 50 }}
+        {{ productName | uppercase }}
     </p>
 
-    <div class="flex items-center gap-2 mt-4">
-        
+    <p [ngClass]="{'available':inStock,'Out-of-Stock': !inStock}">
+        {{ (inStock ? 'In Stock':'Out of Stock') | uppercase }}
+    </p>
+
+    <p class="product-price">${{priceInLkr | currency :'LKR':'Rs. ':'1.0-0'}}</p>
     
-    @if(inStock){
+    <p class="product-price">delivery:
+        Rs. {{ totalInLkr | number:'1.0-0' }}
+    </p>
+    <p>
+        @if(showFullDescription){
+            {{description}}
+        }@else {
+            {{description | shortText: 20}}
+        }</p>
+        @if(description.length>20){
+            <button (click)="toggleDescription()">
+                {{showFullDescription?'view less':'view more'}}
+            </button>
+        }
+     
+        
+      @if(inStock){
         <input #qtyInput type="number" [value]="quantity" min="1" max="10"
             class="w-14 text-center text-sm border border-gray-200 rounded-full py-1 outline-none" />
         
@@ -23,8 +37,9 @@
             <i class="fa-solid fa-cart-shopping"></i>
             <span>Add to cart</span>
         </button>
-     }@else{
+         }
+        @else{
         <p>Out of Stock</p>
-    }
-    </div>
+            }
+    
 </div>

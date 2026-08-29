@@ -31,3 +31,16 @@
     background: white;
     cursor: pointer;
 }
+ 
+.stock-badge{
+    display: inline-block; margin-top: 8px; padding: 2px 12px; border-radius: 999px; font-size: 600; letter-spacing:0.5px; 
+}
+.available {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.out-of-stock {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
