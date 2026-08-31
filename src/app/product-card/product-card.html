@@ -10,9 +10,9 @@
         {{ (inStock ? 'In Stock':'Out of Stock') | uppercase }}
     </p>
 
-    <p class="product-price">${{priceInLkr | currency :'LKR':'Rs. ':'1.0-0'}}</p>
+    <p class="product-price">{{priceInLkr | currency :'LKR':'Rs. ':'1.0-0'}}</p>
     
-    <p class="product-price">delivery:
+    <p class="product-price">Total incl. delivery:
         Rs. {{ totalInLkr | number:'1.0-0' }}
     </p>
     <p>
@@ -27,7 +27,7 @@
             </button>
         }
      
-        
+        <div>
       @if(inStock){
         <input #qtyInput type="number" [value]="quantity" min="1" max="10"
             class="w-14 text-center text-sm border border-gray-200 rounded-full py-1 outline-none" />
@@ -41,5 +41,5 @@
         @else{
         <p>Out of Stock</p>
             }
-    
+    </div>
 </div>

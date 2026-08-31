@@ -2,6 +2,8 @@ import { Component,Input,Output,EventEmitter } from '@angular/core';
 import { NgClass,NgStyle,CurrencyPipe,DecimalPipe,UpperCasePipe} from '@angular/common';
 import { Highlight } from '../directives/highlight';
 import { ShortTextPipe } from '../pipes/short-text-pipe';
+import { ProductService } from '../service/product-service';
+
 
 @Component({
   selector: 'app-product-card',
@@ -11,14 +13,14 @@ import { ShortTextPipe } from '../pipes/short-text-pipe';
   standalone:true
 })
 export class ProductCard {
+  constructor (public productService:ProductService){}
  @Input() productName : string = '';
- @Input() price : number =0 ;
+ @Input() price : number =0 ; 
  @Input() imageUrl : string = '';
  @Input() inStock : boolean = true;
  @Input() description : string = '';
 
  quantity : number = 1;
- @Output()addToCart = new EventEmitter<{ name:string; qty: number}>();
 
   showFullDescription = false ;
   toggleDescription(){
@@ -34,12 +36,12 @@ export class ProductCard {
     return (this.price + 50) * this.usdToLkr;
   }
   
-  notifyAddToCart(qty:string): void {
-  this.addToCart.emit
-  ({ name: this.productName,
-     qty: this.quantity
-  });
-   this.quantity ++;
+  notifyAddToCart(qty:string) {
+  this.productService.addToCart
+  ( this.productName,Number
+    (qty) || 1
+  );
+  
  }
 
 }

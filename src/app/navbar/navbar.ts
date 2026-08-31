@@ -1,5 +1,6 @@
 import { Component,Input, Output,EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ProductService } from '../service/product-service';
 @Component({
   imports: [FormsModule],
   selector: 'app-navbar',
@@ -8,16 +9,20 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './navbar.html',
 })
 export class Navbar {
-  @Input() cartCount : number = 0;
-
+  cartCount: number = 0;
   searchTerm : string = '';
+
   @Output() searchChange = new EventEmitter<string>();
+
+  constructor(private productService:ProductService){ 
+    this.cartCount = this.productService.getCart().length;
+  }
 
   onSearchChange(event:Event){
     this.searchChange.emit(this.searchTerm);
   }
   
-  clearSearch(): void{
+  clearSearch(): void{ 
     this.searchTerm ='';
     this.searchChange.emit('');
   }

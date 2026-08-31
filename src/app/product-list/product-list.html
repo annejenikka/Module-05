@@ -10,21 +10,15 @@
     <app-product-card
      [productName]="product.name" 
      [price]="product.price"
-    [imageUrl]="product.imageUrl"
+    [imageUrl]="product.imageUrl" 
     [inStock]="product.inStock"
-    [description]="product.description"
-    (addToCart)="onAddToCart($event)"
-    {console.log(event.name,event.qty);}>
+    [description]="product.description">
     </app-product-card>
-
-
-    }@empty{
+     }@empty{
     <div>
-        <p>No products match "{{ searchTerm }}"</p>
+        <p>No products match "{{searchTerm}}"</p>
         <p>Try a different name, like 'Galaxy' or 'iPhone'.</p>
     </div>
-    
-    
-    }
+}
 
-</div>
+ </div>
